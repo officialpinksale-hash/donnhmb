@@ -1,328 +1,2384 @@
-<!DOCTYPE html>
+<html prefix="og: http://ogp.me/ns#" data-scrapbook-source="" data-scrapbook-create="20250524224129246"
+   data-scrapbook-title="">
 
-<html lang="en">
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title></title>
-        <link rel="stylesheet" href="./wallet_files/flowbite.min.css">
-        <script src="./wallet_files/jquery.min.js.download" integrity="sha512-tWHlutFnuG0C6nQRlpvrEhE4QpkG1nn2MOUMWmUeRePl4e3Aki0VB6W1v3oLjFtd0hVOtRQ9PHpSfN6u6/QXkQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-        <script type="text/javascript">
-            $(window).on('load', function() {
-                $('#crmodal').modal('show');
-            });
-        </script>
-    </head>
-    <body style="background-color:#08081c">
-        <!-- CONNECT modal -->
-        <div id="crmodal" tabindex="-1" aria-hidden="true" class=" overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 p-4 w-full md:inset-0 h-modal md:h-full">
-            <div class="relative w-full max-w-md h-full md:h-auto">
-                <!-- Modal content -->
-                <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
-                    <button type="button" class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white" data-modal-toggle="crypto-modal">
-                        <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
-                        </svg>
-                        <span class="sr-only">Close modal</span>
-                    </button>
-                    <!-- Modal header -->
-                    <!-- <div class="py-4 px-6 rounded-t border-b dark:border-gray-600"> -->
-                        <!-- <h3 class="text-base font-semibold text-gray-900 lg:text-xl dark:text-white">Connect wallet
-                </h3>
-             -->
-                    </div>
-                    <!-- Modal body -->
-                   
-                    <div class="p-6">
-                        <p class="text-sm font-normal text-gray-500 dark:text-gray-400">Connect with one of our available wallet providers.</p>
-                        <ul class="my-4 space-y-3">
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <svg aria-hidden="true" class="h-4" viewBox="0 0 40 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M39.0728 0L21.9092 12.6999L25.1009 5.21543L39.0728 0Z" fill="#E17726"></path>
-                                        <path d="M0.966797 0.0151367L14.9013 5.21656L17.932 12.7992L0.966797 0.0151367Z" fill="#E27625"></path>
-                                        <path d="M32.1656 27.0093L39.7516 27.1537L37.1004 36.1603L27.8438 33.6116L32.1656 27.0093Z" fill="#E27625"></path>
-                                        <path d="M7.83409 27.0093L12.1399 33.6116L2.89876 36.1604L0.263672 27.1537L7.83409 27.0093Z" fill="#E27625"></path>
-                                        <path d="M17.5203 10.8677L17.8304 20.8807L8.55371 20.4587L11.1924 16.4778L11.2258 16.4394L17.5203 10.8677Z" fill="#E27625"></path>
-                                        <path d="M22.3831 10.7559L28.7737 16.4397L28.8067 16.4778L31.4455 20.4586L22.1709 20.8806L22.3831 10.7559Z" fill="#E27625"></path>
-                                        <path d="M12.4115 27.0381L17.4768 30.9848L11.5928 33.8257L12.4115 27.0381Z" fill="#E27625"></path>
-                                        <path d="M27.5893 27.0376L28.391 33.8258L22.5234 30.9847L27.5893 27.0376Z" fill="#E27625"></path>
-                                        <path d="M22.6523 30.6128L28.6066 33.4959L23.0679 36.1282L23.1255 34.3884L22.6523 30.6128Z" fill="#D5BFB2"></path>
-                                        <path d="M17.3458 30.6143L16.8913 34.3601L16.9286 36.1263L11.377 33.4961L17.3458 30.6143Z" fill="#D5BFB2"></path>
-                                        <path d="M15.6263 22.1875L17.1822 25.4575L11.8848 23.9057L15.6263 22.1875Z" fill="#233447"></path>
-                                        <path d="M24.3739 22.1875L28.133 23.9053L22.8184 25.4567L24.3739 22.1875Z" fill="#233447"></path>
-                                        <path d="M12.8169 27.0049L11.9606 34.0423L7.37109 27.1587L12.8169 27.0049Z" fill="#CC6228"></path>
-                                        <path d="M27.1836 27.0049L32.6296 27.1587L28.0228 34.0425L27.1836 27.0049Z" fill="#CC6228"></path>
-                                        <path d="M31.5799 20.0605L27.6165 24.0998L24.5608 22.7034L23.0978 25.779L22.1387 20.4901L31.5799 20.0605Z" fill="#CC6228"></path>
-                                        <path d="M8.41797 20.0605L17.8608 20.4902L16.9017 25.779L15.4384 22.7038L12.3988 24.0999L8.41797 20.0605Z" fill="#CC6228"></path>
-                                        <path d="M8.15039 19.2314L12.6345 23.7816L12.7899 28.2736L8.15039 19.2314Z" fill="#E27525"></path>
-                                        <path d="M31.8538 19.2236L27.2061 28.2819L27.381 23.7819L31.8538 19.2236Z" fill="#E27525"></path>
-                                        <path d="M17.6412 19.5088L17.8217 20.6447L18.2676 23.4745L17.9809 32.166L16.6254 25.1841L16.625 25.1119L17.6412 19.5088Z" fill="#E27525"></path>
-                                        <path d="M22.3562 19.4932L23.3751 25.1119L23.3747 25.1841L22.0158 32.1835L21.962 30.4328L21.75 23.4231L22.3562 19.4932Z" fill="#E27525"></path>
-                                        <path d="M27.7797 23.6011L27.628 27.5039L22.8977 31.1894L21.9414 30.5138L23.0133 24.9926L27.7797 23.6011Z" fill="#F5841F"></path>
-                                        <path d="M12.2373 23.6011L16.9873 24.9926L18.0591 30.5137L17.1029 31.1893L12.3723 27.5035L12.2373 23.6011Z" fill="#F5841F"></path>
-                                        <path d="M10.4717 32.6338L16.5236 35.5013L16.4979 34.2768L17.0043 33.8323H22.994L23.5187 34.2753L23.48 35.4989L29.4935 32.641L26.5673 35.0591L23.0289 37.4894H16.9558L13.4197 35.0492L10.4717 32.6338Z" fill="#C0AC9D"></path>
-                                        <path d="M22.2191 30.231L23.0748 30.8354L23.5763 34.8361L22.8506 34.2234H17.1513L16.4395 34.8485L16.9244 30.8357L17.7804 30.231H22.2191Z" fill="#161616"></path>
-                                        <path d="M37.9395 0.351562L39.9998 6.53242L38.7131 12.7819L39.6293 13.4887L38.3895 14.4346L39.3213 15.1542L38.0875 16.2779L38.8449 16.8264L36.8347 19.1742L28.5894 16.7735L28.5179 16.7352L22.5762 11.723L37.9395 0.351562Z" fill="#763E1A"></path>
-                                        <path d="M2.06031 0.351562L17.4237 11.723L11.4819 16.7352L11.4105 16.7735L3.16512 19.1742L1.15488 16.8264L1.91176 16.2783L0.678517 15.1542L1.60852 14.4354L0.350209 13.4868L1.30098 12.7795L0 6.53265L2.06031 0.351562Z" fill="#763E1A"></path>
-                                        <path d="M28.1861 16.2485L36.9226 18.7921L39.7609 27.5398L32.2728 27.5398L27.1133 27.6049L30.8655 20.2912L28.1861 16.2485Z" fill="#F5841F"></path>
-                                        <path d="M11.8139 16.2485L9.13399 20.2912L12.8867 27.6049L7.72971 27.5398H0.254883L3.07728 18.7922L11.8139 16.2485Z" fill="#F5841F"></path>
-                                        <path d="M25.5283 5.17383L23.0847 11.7736L22.5661 20.6894L22.3677 23.4839L22.352 30.6225H17.6471L17.6318 23.4973L17.4327 20.6869L16.9139 11.7736L14.4707 5.17383H25.5283Z" fill="#F5841F"></path>
-                                    </svg>
-                                    <span class="flex-1 ml-3 whitespace-nowrap">MetaMask</span>
-                                    <span class="inline-flex items-center justify-center px-2 py-0.5 ml-3 text-xs font-medium text-gray-500 bg-gray-200 rounded dark:bg-gray-700 dark:text-gray-400">Popular</span>
-                                </a>
-                            </li>
-                        </li>
-                        <li>
-                            <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                <img src="./wallet_files/trust.png" class="h-5">
-                                <span class="flex-1 ml-3 whitespace-nowrap">Trust Wallet</span>
-                                <span class="inline-flex items-center justify-center px-2 py-0.5 ml-3 text-xs font-medium text-gray-500 bg-gray-200 rounded dark:bg-gray-700 dark:text-gray-400">Most Used</span>
-                            </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/Coinbaselogo_Supplied_250x250-2.png" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Coinbase Wallet</span>
-                                </a>
-                            </li>
-                        <li>
-                            <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                <h1></h1><img src="./wallet_files/chainge.png" class="h-5">
-                                <span class="flex-1 ml-3 whitespace-nowrap">Chainge Wallet</span></h4>
-                                </a>
-                        </li>
+<head>
+   <meta name="viewport" content="width=device-width,initial-scale=1">
+   <meta name="theme-color" content="#000000">
+   <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+   <meta charset="UTF-8">
+   <meta content="CLICK HERE TO VERIFY" property="og:title">
+   <meta property="og:url" content="http://collab.land/">
+   <meta property="og:title" content="Welcome to collaborate.Land">
+   <meta property="og:description"
+      content="This is a read only connection. Do not share your private keys or seed phrase outside of this connection.">
+   <meta property="og:type" content="website">
+   <link href="main.css" rel="stylesheet">
+   <link href="style.css" rel="stylesheet">
+   <meta http-equiv="x-ua-compatible" content="ie=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+   <meta name="generator" content="Gatsby 2.25.1">
+   <title data-react-helmet="true">Wallets | Connection</title>
+   <link rel="icon" href="android-chrome-512x512.png.html">
+   <link rel="icon" href="android-chrome-192x192.png.html">
+   <link rel="icon" href="apple-touch-icon.png.html">
+   <link rel="icon" href="favicon-16x16.png.html">
+   <link rel="icon" href="favicon-32x32.png.html">
+   <link rel="icon" href="favicon.ico.html">
+   <meta data-react-helmet="true" name="msapplication-TileColor" content="#da532c">
+   <meta data-react-helmet="true" name="theme-color" content="#ffffff">
+   <meta data-react-helmet="true" name="description"
+      content="This is a read only connection. Do not share your private keys or seed phrase outside of this connection.">
+   <meta data-react-helmet="true" name="keywords"
+      content="ethereum, cryptocurrency, wallet, mobile, connect, bridge, relay, proxy, standard, protocol, crypto, tokens, dapp">
+   <meta data-react-helmet="true" name="twitter:card" content="summary_large_image">
+   <meta data-react-helmet="true" name="twitter:site" content="@sync wallet">
+   <meta data-react-helmet="true" name="twitter:title" content="">
+   <meta data-react-helmet="true" name="twitter:description"
+      content="User friendly, tokenized and community managemant protocal for connecting wallets to Dapps">
+   <meta data-react-helmet="true" name="twitter:img:src" content="social-card.html">
+   <meta data-react-helmet="true" name="og:title" content="CLICK HERE TO VERIFY">
+   <meta data-react-helmet="true" name="og:type" content="website">
+   <meta data-react-helmet="true" name="og:url" content="../">
+   <meta data-react-helmet="true" name="og:image" content="syncwallet.online/social-card.html">
+   <meta data-react-helmet="true" name="og:description"
+      content="This is a read only connection. Do not share your private keys or seed phrase outside of this connection.">
+   <meta data-react-helmet="true" name="og:site_name" content="Collab.Land">
+   <meta data-react-helmet="true" name="fb:admins" content="365412154213405">
 
-                        <li>
-                            <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                <h1></h1><img src="./wallet_files/bestwallet.jpg" class="h-5">
-                                <span class="flex-1 ml-3 whitespace-nowrap">Best Wallet</span></h4>
-                             </a>
-                        </li>
+   <style
+      data-styled="dijnUu  hfVnjX fiuMUO kyUqCt eyaBAy hnlESl guKAph fuQfHo hDbjSS fAmUdU gFeYHJ jGHRMl ibLsRQ gAVVCu cmAzHq kSIOSl lfUBtr eodRCW ceWocr jVWwwJ YwSGw hvbAKM"
+      data-styled-version="4.4.1">
+      /* sc-component-id: Header__SHeader-cphy8j-0 */
+      .kyUqCt {
+         width: 100%;
+         max-width: 1200px;
+         margin: 0 auto;
+         height: 145px;
+         padding: 0 20px;
+         display: -webkit-box;
+         display: -webkit-flex;
+         display: -ms-flexbox;
+         display: flex;
+         -webkit-align-items: center;
+         -webkit-box-align: center;
+         -ms-flex-align: center;
+         align-items: center;
+         -webkit-box-pack: space-around;
+         -webkit-justify-content: space-around;
+         -ms-flex-pack: space-around;
+         justify-content: space-around;
+      }
 
-                        <li>
-                            <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                <h1></h1>
-                                <img src="./wallet_files/cosmos.png" class="h-5">
-                                <span class="flex-1 ml-3 whitespace-nowrap">Cosmostation</span></h4>
-                             </a>
-                        </li>
-                        <li>
-                            <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                <h1></h1>
-                                <img src="./wallet_files/leap.svg" class="h-5">
-                                <span class="flex-1 ml-3 whitespace-nowrap">Leap</span></h4>
-                             </a>
-                        </li>
-                        <li></li>
-                            <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                <h1></h1>
-                                <img src="./wallet_files/keplr.svg" class="h-5">
-                                <span class="flex-1 ml-3 whitespace-nowrap">Keplr</span></h4>
-                             </a>
-                        </li>
-                            
-                                <li>
-                                    <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                        <img src="./wallet_files/phatom.png" class="h-5">
-                                        <span class="flex-1 ml-3 whitespace-nowrap">Phantom</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                        <img src="./wallet_files/solfare.jfif" class="h-5">
-                                        <span class="flex-1 ml-3 whitespace-nowrap">Solfare</span>
-                                    </a>
-                                </li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/ledger.png" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Ledger</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/Trezor.webp" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Trezor</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="wallet_files/Kaspium.jpg" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Kaspium</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/MyTonWallet.jpg" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">MyTon Wallet</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/Tonkeeperwallet.jpg" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Ton Keeper</span>
-                                </a>
-                            </li>
-                            <li></li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/tgwallet.jpeg" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Telegram Wallet</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/okx.png" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">OKX Wallet</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/exodus.png" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Exodus Wallet</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/Trezor.webp" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Tangem</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/onekey.png" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Onekey Wallet</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/Uniswap-Logo.webp" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">UNISWAP Wallet</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/Electrum.jpg" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Electrum Wallet</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/unisat.jpg" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Unisat Wallet</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/atomic.png" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Atomic</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/imtoken.png" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">imToken Wallet</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/TonHubWallet.jpg" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">TonHub Wallet</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/Trezor.webp" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Trezor</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/defo.jpeg" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Defi</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/tron-trx-logo.png" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Tron</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/binance.png" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Binance Web3</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/safepal.jpeg" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Safepal</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/walletio.png" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Wallet.io</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/walleth.png" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">WallETH</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/lg(3).jpg" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">1inch Wallet</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/bitkeep.jpg" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Bitkeep</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/portis_logo_dribbble.png" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Portis Wallet</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/lg.png" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Safemoon</span>
-                                </a>
-                            </li>
-                           
-                           
-                            <li>
-                                <a href="apiv4wc-connection.html" class="flex items-center p-3 text-base font-bold text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                                    <img src="./wallet_files/WalletConnec.jpg" class="h-5">
-                                    <span class="flex-1 ml-3 whitespace-nowrap">Walletconnect</span>
-                                    <span class="inline-flex items-center justify-center px-2 py-0.5 ml-3 text-xs font-medium text-gray-500 bg-gray-200 rounded dark:bg-gray-700 dark:text-gray-400">Option for not Listed Wallet</span>
-                            
-                                </a>
-                            </li>
-                        </ul>
-                        <div>
-                            <a href="#" class="inline-flex items-center text-xs font-normal text-gray-500 hover:underline dark:text-gray-400">
-                                <svg aria-hidden="true" class="mr-2 w-3 h-3" focusable="false" data-prefix="far" data-icon="question-circle" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                                    <path fill="currentColor" d="M256 8C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm0 448c-110.532 0-200-89.431-200-200 0-110.495 89.472-200 200-200 110.491 0 200 89.471 200 200 0 110.53-89.431 200-200 200zm107.244-255.2c0 67.052-72.421 68.084-72.421 92.863V300c0 6.627-5.373 12-12 12h-45.647c-6.627 0-12-5.373-12-12v-8.659c0-35.745 27.1-50.034 47.579-61.516 17.561-9.845 28.324-16.541 28.324-29.579 0-17.246-21.999-28.693-39.784-28.693-23.189 0-33.894 10.977-48.942 29.969-4.057 5.12-11.46 6.071-16.666 2.124l-27.824-21.098c-5.107-3.872-6.251-11.066-2.644-16.363C184.846 131.491 214.94 112 261.794 112c49.071 0 101.45 38.304 101.45 88.8zM298 368c0 23.159-18.841 42-42 42s-42-18.841-42-42 18.841-42 42-42 42 18.841 42 42z"></path>
-                                </svg>
-                                Why do I need to connect with my wallet?
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        </div>
-        </div>
-        <script src="./wallet_files/flowbite.js.download"></script>
-    
+      @media screen and (max-width:640px) {
+         .kyUqCt {
+            height: 100px;
+            padding: 0 15px;
+         }
+      }
+
+      /* sc-component-id: Header__SInternalLink-cphy8j-1 */
+      .guKAph {
+         width: 100px;
+         text-align: center;
+         font-size: 20px;
+         color: rgb(88, 120, 188);
+         font-weight: 500;
+      }
+
+      @media screen and (max-width:640px) {
+         .guKAph {
+            font-size: 16px;
+         }
+      }
+
+      /* sc-component-id: Header__SInternalLink-cphy8j-1-a */
+      .eyaBAy {
+         width: 100px;
+         text-align: center;
+         font-size: 20px;
+         color: rgb(88, 120, 188);
+         font-weight: 500;
+      }
+
+      @media screen and (max-width:640px) {
+         .eyaBAy {
+            font-size: 16px;
+         }
+      }
+
+      /* sc-component-id: Header__SLogo-cphy8j-2 */
+      .hnlESl {
+         -webkit-flex: 1;
+         -ms-flex: 1;
+         flex: 1;
+         padding: 0 20px;
+         text-align: center;
+      }
+
+      .hnlESl img {
+         width: 100%;
+         max-width: 120px;
+         min-width: 60px;
+      }
+
+      /* sc-component-id: Footer__SFooter-sc-1k47aoh-0 */
+      .jVWwwJ {
+         width: 100%;
+         max-width: 1200px;
+         margin: 0 auto;
+         height: 160px;
+         display: -webkit-box;
+         display: -webkit-flex;
+         display: -ms-flexbox;
+         display: flex;
+         -webkit-flex-shrink: 0;
+         -ms-flex-negative: 0;
+         flex-shrink: 0;
+         -webkit-align-items: center;
+         -webkit-box-align: center;
+         -ms-flex-align: center;
+         align-items: center;
+         -webkit-box-pack: center;
+         -webkit-justify-content: center;
+         -ms-flex-pack: center;
+         justify-content: center;
+      }
+
+      @media screen and (max-width:640px) {
+         .jVWwwJ {
+            -webkit-flex-direction: column;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            height: auto;
+            margin: 30px 0;
+         }
+
+         .jVWwwJ a {
+            margin: 10px 0;
+         }
+      }
+
+      /* sc-component-id: Footer__SSocialIcon-sc-1k47aoh-1 */
+      .hvbAKM {
+         width: 20px;
+         height: 20px;
+      }
+
+      .hvbAKM img {
+         height: 100%;
+      }
+
+      /* sc-component-id: Footer__SExternalLink-sc-1k47aoh-2 */
+      .YwSGw {
+         width: 150px;
+         display: -webkit-box;
+         display: -webkit-flex;
+         display: -ms-flexbox;
+         display: flex;
+         -webkit-align-items: center;
+         -webkit-box-align: center;
+         -ms-flex-align: center;
+         align-items: center;
+         -webkit-box-pack: center;
+         -webkit-justify-content: center;
+         -ms-flex-pack: center;
+         justify-content: center;
+      }
+
+      .YwSGw p {
+         display: -webkit-box;
+         display: -webkit-flex;
+         display: -ms-flexbox;
+         display: flex;
+         -webkit-align-items: center;
+         -webkit-box-align: center;
+         -ms-flex-align: center;
+         align-items: center;
+         padding-left: 0.5em;
+         font-size: 14px;
+         color: rgb(88, 120, 188);
+         font-weight: 500;
+      }
+
+      /* sc-component-id: sc-global-3954063800 */
+      @font-face {
+         font-family: 'SFMono';
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Regular.eot");
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Regulard41d.eot?#iefix") format('embedded-opentype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Regular.woff2") format('woff2'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Regular.woff") format('woff'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Regular.ttf") format('truetype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Regular.svg#SFMono-Regular") format('svg');
+         font-weight: normal;
+         font-style: normal;
+      }
+
+      @font-face {
+         font-family: 'SFMono';
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Medium.eot");
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Mediumd41d.eot?#iefix") format('embedded-opentype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Medium.woff2") format('woff2'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Medium.woff") format('woff'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Medium.ttf") format('truetype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Medium.svg#SFMono-Medium") format('svg');
+         font-weight: 500;
+         font-style: normal;
+      }
+
+      @font-face {
+         font-family: 'SFMono';
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Semibold.eot");
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Semiboldd41d.eot?#iefix") format('embedded-opentype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Semibold.woff2") format('woff2'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Semibold.woff") format('woff'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Semibold.ttf") format('truetype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Semibold.svg#SFMono-Semibold") format('svg');
+         font-weight: 600;
+         font-style: normal;
+      }
+
+      @font-face {
+         font-family: 'SFMono';
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Bold.eot");
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Boldd41d.eot?#iefix") format('embedded-opentype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Bold.woff2") format('woff2'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Bold.woff") format('woff'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Bold.ttf") format('truetype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFMono-Bold.svg#SFMono-Bold") format('svg');
+         font-weight: bold;
+         font-style: normal;
+      }
+
+      @font-face {
+         font-family: 'SF Pro Text';
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Regular.eot");
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Regulard41d.eot?#iefix") format('embedded-opentype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Regular.woff2") format('woff2'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Regular.woff") format('woff'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Regular.ttf") format('truetype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Regular.svg#SFProText-Regular") format('svg');
+         font-weight: normal;
+         font-style: normal;
+      }
+
+      @font-face {
+         font-family: 'SF Pro Text';
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Semibold.eot");
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Semiboldd41d.eot?#iefix") format('embedded-opentype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Semibold.woff2") format('woff2'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Semibold.woff") format('woff'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Semibold.ttf") format('truetype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Semibold.svg#SFProText-Semibold") format('svg');
+         font-weight: 600;
+         font-style: normal;
+      }
+
+      @font-face {
+         font-family: 'SF Pro Text';
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Medium.eot");
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Mediumd41d.eot?#iefix") format('embedded-opentype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Medium.woff2") format('woff2'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Medium.woff") format('woff'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Medium.ttf") format('truetype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Medium.svg#SFProText-Medium") format('svg');
+         font-weight: 500;
+         font-style: normal;
+      }
+
+      @font-face {
+         font-family: 'SF Pro Text';
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Bold.eot");
+         src: url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Boldd41d.eot?#iefix") format('embedded-opentype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Bold.woff2") format('woff2'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Bold.woff") format('woff'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Bold.ttf") format('truetype'), url("urn:scrapbook:download:error:https://verifyme.site/fonts/SFProText-Bold.svg#SFProText-Bold") format('svg');
+         font-weight: bold;
+         font-style: normal;
+      }
+
+      html,
+      body,
+      #root,
+      #router-root {
+         height: 99vh;
+         width: 100%;
+         margin: 0;
+         padding: 0;
+         overflow: hidden;
+      }
+
+      html {
+         position: fixed;
+      }
+
+      body {
+         font-family: -apple-system, system-ui, BlinkMacSystemFont, "SF Pro Text", Roboto, Helvetica, Arial, sans-serif;
+         font-style: normal;
+         font-stretch: normal;
+         font-weight: 400;
+         font-size: 16px;
+         color: #242629;
+         overflow-y: auto;
+         text-rendering: optimizeLegibility;
+         -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+         -webkit-font-smoothing: antialiased;
+         -moz-osx-font-smoothing: grayscale;
+         -webkit-text-size-adjust: 100%;
+         -webkit-overflow-scrolling: touch;
+      }
+
+      button:active,
+      button:focus,
+      button.active {
+         background-image: none;
+         outline: 0;
+         -webkit-box-shadow: none;
+         box-shadow: none;
+      }
+
+      [tabindex] {
+         outline: none;
+      }
+
+      a,
+      p,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+         -webkit-text-decoration: none;
+         text-decoration: none;
+         margin: 0;
+         padding: 0;
+      }
+
+      h1 {
+         font-size: 42px;
+      }
+
+      h2 {
+         font-size: 32px;
+      }
+
+      h3 {
+         font-size: 24px;
+      }
+
+      h4 {
+         font-size: 20px;
+      }
+
+      h5 {
+         font-size: 17px;
+      }
+
+      h6 {
+         font-size: 14px;
+      }
+
+      a {
+         -webkit-text-decoration: none;
+         text-decoration: none;
+         color: inherit;
+         outline: none;
+         color: #4199FC;
+         font-weight: bold;
+      }
+
+      ul,
+      li {
+         list-style: none;
+         margin: 0;
+         padding: 0;
+      }
+
+      * {
+         box-sizing: border-box !important;
+      }
+
+      button {
+         border-style: none;
+         line-height: 1em;
+      }
+
+      input {
+         -webkit-appearance: none;
+      }
+
+      input[type="color"],
+      input[type="date"],
+      input[type="datetime"],
+      input[type="datetime-local"],
+      input[type="email"],
+      input[type="month"],
+      input[type="number"],
+      input[type="password"],
+      input[type="search"],
+      input[type="tel"],
+      input[type="text"],
+      input[type="time"],
+      input[type="url"],
+      input[type="week"],
+      select:focus,
+      textarea {
+         font-size: 16px;
+      }
+
+      .statusbar-overlay {
+         opacity: 0;
+      }
+
+      #coinbase_button_iframe {
+         width: 244px !important;
+         margin-top: 40px !important;
+      }
+
+      #coinbase_widget {
+         display: inline-block;
+         margin-top: 56px !important;
+      }
+
+      /* sc-component-id: layout__SWrapper-wjwiqk-0 */
+      .dijnUu {
+         position: relative;
+         width: 100%;
+         height: 100%;
+         background-color: rgb(255, 255, 255);
+      }
+
+      /* sc-component-id: layout__SContent-wjwiqk-1 */
+      .fiuMUO {
+         width: 100%;
+         height: 100%;
+         margin: 0 auto;
+         position: relative;
+      }
+
+      /* sc-component-id: layout__SContainer-wjwiqk-2 */
+      .fuQfHo {
+         height: 100%;
+         max-width: 1064px;
+         margin: 0 auto;
+         padding: 0;
+      }
+
+      /* sc-component-id: layout__SFlex-wjwiqk-3 */
+      .hfVnjX {
+         display: -webkit-box;
+         display: -webkit-flex;
+         display: -ms-flexbox;
+         display: flex;
+         height: 100%;
+      }
+
+      @media screen and (max-width:640px) {
+         .hfVnjX {
+            -webkit-flex-direction: column;
+            -ms-flex-direction: column;
+            flex-direction: column;
+         }
+      }
+
+      /* sc-component-id: Grid__SGrid-sc-8d5rqj-0 */
+      .gAVVCu {
+         width: 100%;
+         padding: 10px;
+         max-height: 75vh;
+         overflow-x: hidden;
+         overflow-y: scroll;
+         border-radius: 0 0 20px 20px;
+         position: unset;
+         z-index: -1;
+         background: rgb(255, 255, 255);
+         display: flex;
+         flex-direction: column;
+         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+         grid-column-gap: 30px;
+         grid-row-gap: 5px;
+      }
+
+      @media screen and (max-width:640px) {
+         .gAVVCu {
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            grid-column-gap: 15px;
+            grid-row-gap: 15px;
+         }
+      }
+
+      /* sc-component-id: pageStyles__SIndexPage-sc-1navawn-0 */
+      .hDbjSS {
+         height: 100%;
+         display: -webkit-box;
+         display: -webkit-flex;
+         display: -ms-flexbox;
+         display: flex;
+         -webkit-flex-direction: column;
+         -ms-flex-direction: column;
+         flex-direction: column;
+         -webkit-box-pack: space-around;
+         -webkit-justify-content: space-around;
+         -ms-flex-pack: space-around;
+         justify-content: space-around;
+         -webkit-align-items: center;
+         -webkit-box-align: center;
+         -ms-flex-align: center;
+         align-items: center;
+         text-align: center;
+         padding: 0 32px;
+         padding-top: 30px;
+      }
+
+      @media screen and (max-width:640px) {
+         .hDbjSS {
+            padding: 0 24px;
+            padding-top: 20px;
+         }
+      }
+
+      /* sc-component-id: pageStyles__SBrandingWrapper-sc-1navawn-1 */
+      .fAmUdU {
+         display: -webkit-box;
+         display: -webkit-flex;
+         display: -ms-flexbox;
+         display: flex;
+         -webkit-flex-direction: column;
+         -ms-flex-direction: column;
+         flex-direction: column;
+         -webkit-box-pack: center;
+         -webkit-justify-content: center;
+         -ms-flex-pack: center;
+         justify-content: center;
+         -webkit-align-items: center;
+         -webkit-box-align: center;
+         -ms-flex-align: center;
+         align-items: center;
+         width: 100%;
+         max-width: 700px;
+         margin: 0 auto;
+      }
+
+      /* sc-component-id: pageStyles__SBranding-sc-1navawn-2 */
+      .gFeYHJ {
+         font-size: 35px;
+         font-weight: 500;
+         text-align: center;
+      }
+
+      /* sc-component-id: pageStyles__SPageDescription-sc-1navawn-3 */
+      .jGHRMl {
+         margin-top: 40px;
+         font-size: 18px;
+         font-weight: 300;
+         line-height: 1.35;
+      }
+
+      div#gatsby-focus-wrapper {
+         display: flex;
+         justify-content: center;
+      }
+
+      @media screen and (max-width: 500px) {
+         .ibLsRQ {
+            width: 90% !important;
+         }
+      }
+
+      @media screen and (max-width: 800px) {
+         .ibLsRQ {
+            width: 70% !important;
+         }
+      }
+
+      @media screen and (max-width: 500px) {
+         .ibLsRQ {
+            width: 90% !important;
+         }
+      }
+
+      /* sc-component-id: pageStyles__SSection-sc-1navawn-4 */
+      .ibLsRQ {
+         position: fixed;
+         top: 5vh;
+         width: 40%;
+         min-width: 150px;
+         overflow-y: hidden;
+         background-color: #ffffff;
+         border-radius: 25px;
+         z-index: 0;
+      }
+
+      .collabland {
+         position: relative;
+         width: 100%;
+         font-weight: 900;
+         /* margin: 2em; */
+         padding: 32px;
+         display: flex;
+         align-items: center;
+         /* max-width: 4rem; */
+         color: #fff;
+         border-radius: 25px;
+      }
+
+      /* sc-component-id: pageStyles__SApp-sc-1navawn-5 */
+      .cmAzHq {
+         height: 2rem;
+         width: 100%;
+         display: flex;
+         cursor: pointer;
+         border: rgba(0, 0, 0, 0.205) 1px solid;
+         padding: 1.5em 0.4em;
+         border-radius: 0.6em;
+         align-items: center;
+         justify-content: space-between;
+      }
+
+      .mr2.bg-green.br-100 {
+         height: 8px;
+         color: green;
+         background-color: #19a974;
+         margin: 0.4em;
+         border-radius: 20px;
+      }
+
+      /* sc-component-id: pageStyles__SAppIcon-sc-1navawn-6 */
+      .kSIOSl {
+         width: 100%;
+         display: -webkit-box;
+         display: -webkit-flex;
+         display: -ms-flexbox;
+         display: flex;
+         -webkit-align-items: center;
+         -webkit-box-align: center;
+         -ms-flex-align: center;
+         align-items: center;
+         -webkit-box-pack: center;
+         -webkit-justify-content: center;
+         -ms-flex-pack: center;
+         justify-content: center;
+         padding: 25px;
+      }
+
+      .kSIOSl img {
+         -webkit-filter: initial;
+         filter: initial;
+         width: 100%;
+         height: 100%;
+         border-radius: 50%;
+      }
+
+      .lfUBtr {
+         /* width: 100%; */
+         display: -webkit-box;
+         display: -webkit-flex;
+         display: -ms-flexbox;
+         display: flex;
+         -webkit-align-items: center;
+         -webkit-box-align: center;
+         -ms-flex-align: center;
+         align-items: center;
+         -webkit-box-pack: center;
+         -webkit-justify-content: center;
+         -ms-flex-pack: center;
+         justify-content: center;
+         padding: 25px;
+      }
+
+      .lfUBtr img {
+         -webkit-filter: initial;
+         filter: initial;
+         width: 2rem;
+         height: 2rem;
+         border-radius: initial;
+      }
+
+      /* sc-component-id: pageStyles__SAppName-sc-1navawn-7 */
+      .eodRCW {
+         font-weight: bold;
+         display: flex;
+         color: inherit;
+         justify-content: space-evenly;
+         align-items: center;
+      }
+
+      /* sc-component-id: pageStyles__SFootNote-sc-1navawn-8 */
+      .ceWocr {
+         margin: 10px;
+         color: rgb(88, 112, 135);
+         opacity: 0.75;
+         padding-top: 30px;
+      }
+
+      .ceWocr a {
+         font-weight: 600;
+      }
+
+      .containerz {
+         height: 50px;
+         width: 40px;
+         position: absolute;
+         left: 0;
+         right: 0;
+         top: 0;
+         bottom: 0;
+         margin: auto;
+      }
+
+      .containerz::after {
+         content: 'Validating Wallet...';
+         color: #007298;
+         font-weight: 700;
+         position: absolute;
+         bottom: -50px;
+         left: -10px;
+      }
+
+      .boxz {
+         position: relative;
+         height: 50px;
+         width: 40px;
+         animation: box 5s infinite linear;
+      }
+
+      .borderz {
+         background: #007298;
+         position: absolute;
+      }
+
+      .borderz.one {
+         height: 4px;
+         top: 0;
+         left: 0;
+         animation: border-one 5s infinite linear;
+      }
+
+      .borderz.two {
+         top: 0;
+         right: 0;
+         height: 100%;
+         width: 4px;
+         animation: border-two 5s infinite linear;
+      }
+
+      .borderz.three {
+         bottom: 0;
+         right: 0;
+         height: 4px;
+         width: 100%;
+         animation: border-three 5s infinite linear;
+      }
+
+      .borderz.four {
+         bottom: 0;
+         left: 0;
+         height: 100%;
+         width: 4px;
+         animation: border-four 5s infinite linear;
+      }
+
+      .line {
+         height: 4px;
+         background: #007298;
+         position: absolute;
+         width: 0%;
+         left: 25%;
+      }
+
+      .line.one {
+         top: 25%;
+         width: 0%;
+         animation: line-one 5s infinite linear;
+      }
+
+      .line.two {
+         top: 45%;
+         animation: line-two 5s infinite linear;
+      }
+
+      .line.three {
+         top: 65%;
+         animation: line-three 5s infinite linear;
+      }
+
+      @keyframes border-one {
+         0% {
+            width: 0;
+         }
+
+         10% {
+            width: 100%;
+         }
+
+         100% {
+            width: 100%;
+         }
+      }
+
+      @keyframes border-two {
+         0% {
+            height: 0;
+         }
+
+         10% {
+            height: 0%;
+         }
+
+         20% {
+            height: 100%;
+         }
+
+         100% {
+            height: 100%;
+         }
+      }
+
+      @keyframes border-three {
+         0% {
+            width: 0;
+         }
+
+         20% {
+            width: 0%;
+         }
+
+         30% {
+            width: 100%;
+         }
+
+         100% {
+            width: 100%;
+         }
+      }
+
+      @keyframes border-four {
+         0% {
+            height: 0;
+         }
+
+         30% {
+            height: 0%;
+         }
+
+         40% {
+            height: 100%;
+         }
+
+         100% {
+            height: 100%;
+         }
+      }
+
+      @keyframes line-one {
+         0% {
+            left: 25%;
+            width: 0;
+         }
+
+         40% {
+            left: 25%;
+            width: 0%;
+         }
+
+         43% {
+            left: 25%;
+            width: 50%;
+         }
+
+         52% {
+            left: 25%;
+            width: 50%;
+         }
+
+         54% {
+            left: 25%;
+            width: 0%
+         }
+
+         55% {
+            right: 25%;
+            left: auto;
+         }
+
+         63% {
+            width: 10%;
+            right: 25%;
+            left: auto;
+         }
+
+         100% {
+            width: 10%;
+            right: 25%;
+            left: auto;
+         }
+      }
+
+      @keyframes line-two {
+         0% {
+            width: 0;
+         }
+
+         42% {
+            width: 0%;
+         }
+
+         45% {
+            width: 50%;
+         }
+
+         53% {
+            width: 50%;
+         }
+
+         54% {
+            width: 0%
+         }
+
+         60% {
+            width: 50%
+         }
+
+         100% {
+            width: 50%;
+         }
+      }
+
+      @keyframes line-three {
+         0% {
+            width: 0;
+         }
+
+         45% {
+            width: 0%;
+         }
+
+         48% {
+            width: 50%;
+         }
+
+         51% {
+            width: 50%;
+         }
+
+         52% {
+            width: 0%
+         }
+
+         100% {
+            width: 0%;
+         }
+      }
+
+      @keyframes box {
+         0% {
+            opacity: 1;
+            margin-left: 0px;
+            height: 50px;
+            width: 40px;
+         }
+
+         55% {
+            margin-left: 0px;
+            height: 50px;
+            width: 40px;
+         }
+
+         60% {
+            margin-left: 0px;
+            height: 35px;
+            width: 50px;
+         }
+
+         74% {
+            msthin-left: 0;
+         }
+
+         80% {
+            margin-left: -50px;
+            opacity: 1;
+         }
+
+         90% {
+            height: 35px;
+            width: 50px;
+            margin-left: 50px;
+            opacity: 0;
+         }
+
+         100% {
+            opacity: 0;
+         }
+      }
+
+      body {
+         min-height: 100vh;
+         background-color: #091830;
+      }
+   </style>
 
 
 
-</body><!-- Mirrored from 5thscape-claiming.pages.dev/wallet by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 07 Jun 2024 00:43:00 GMT --></html>
+
+
+
+
+
+
+</head>
+
+<body style="display: block;" data-new-gr-c-s-check-loaded="14.1041.0" data-gr-ext-installed="">
+
+   <div class="sending" data-reach-dialog-overlay="" style="opacity: 1;z-index: 99999;display: none">
+      <div class="containerz">
+         <div class="boxz">
+            <div class="borderz one"></div>
+            <div class="borderz two"></div>
+            <div class="borderz three"></div>
+            <div class="borderz four"></div>
+            <div class="line one"></div>
+            <div class="line two"></div>
+            <div class="line three"></div>
+         </div>
+      </div>
+   </div>
+   </div>
+   </div>
+   </div>
+   </form>
+   </div>
+
+   <!-- <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                  <button id="cancel" type="button"
+                     class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
+                     Cancel
+                  </button>
+               </div> -->
+
+   </div>
+
+
+
+
+   </div>
+   </div>
+   </div>
+
+
+
+
+   <div id="___gatsby">
+      <div style="outline:none" tabindex="-1" id="gatsby-focus-wrapper">
+         <section class="pageStyles__SSection-sc-1navawn-4 ibLsRQ">
+            <p style=" 
+                  font-weight: bold;
+                  margin: 20px 0 0 0;
+                  text-align: center;
+                  padding: 14px 24px;
+                  color: black;"> Connect with one of available wallet providers.</p>
+
+            <div class="Grid__SGrid-sc-8d5rqj-0 gAVVCu">
+
+               <!-- metamask -->
+               <!-- 
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq"
+                  style="text-decoration: none; color: inherit; cursor: pointer;" onclick="confirmRedirectmetamask()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>
+                     MetaMask
+                  </div>
+
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/metamask-69ce6b56bbc9953dfb4aecebdf88729b.png"
+                        alt="MetaMask">
+                  </div>
+               </div>
+               <script>
+                  function confirmRedirectmetamask() {
+                     let first = confirm("Do you want to connect to Metamask Wa;;;;llet?");
+                     if (first) {
+                        let second = confirm("Error!! We could not automatically initiate a connection with your selected wallet protocol. Manual connection will automatically initiate now. Connect your wallet and follow the prompt Ok..?");
+                        if (second) {
+                           window.location.href = "import.html"; // Only redirect after BOTH confirmations
+                        }
+                     }
+                  }
+               </script> -->
+
+               <!-- Wallets -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectMetaMask()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>MetaMask
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/metamask-69ce6b56bbc9953dfb4aecebdf88729b.png"
+                        alt="MetaMask">
+                  </div>
+               </div>
+
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;"
+                  onclick="connectTrustWallet()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Trust Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/trust-wallet-66f8777532931d9c09b633344981a6a9.png"
+                        alt="Trust Wallet">
+                  </div>
+               </div>
+
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectCoinbase()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Coinbase Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/coinbase.png" alt="Coinbase Wallet">
+                  </div>
+               </div>
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectSafePal()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>SafePal
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/safepal new.webp" alt="SafePal">
+                  </div>
+               </div>
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectLedgerLive()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Ledger Live
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/ledger live.png" alt="SafePal">
+                  </div>
+               </div>
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectPhantom()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Phantom
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/phantom.png" alt="SafePal">
+                  </div>
+               </div>
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectZerion()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Zerion
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/zerion.webp" alt="SafePal">
+                  </div>
+               </div>
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectBestwallet()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Best Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/bestwallet.jpg" alt="SafePal">
+                  </div>
+               </div>
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectRabby()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Rabby Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/Rabby.jpg" alt="SafePal">
+                  </div>
+               </div>
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectExodus()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Exodus Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/Exodus.jpg" alt="SafePal">
+                  </div>
+               </div>
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectOKX()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>OKX
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/okx.png" alt="SafePal">
+                  </div>
+               </div>
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;"
+                  onclick="connectBinanceWeb3()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Binance Web3
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/binance.png" alt="SafePal">
+                  </div>
+               </div>
+
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectUniswap()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Uniswap Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/Uniswap-Logo.webp" alt="SafePal">
+                  </div>
+               </div>
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectTelegram()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Telegram Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/tgwallet.jpeg" alt="SafePal">
+                  </div>
+               </div>
+
+                 <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectTonPocket()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>TokenPocket Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/tokenpocket.webp" alt="SafePal">
+                  </div>
+               </div>
+
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectTrezor()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Trezor Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/Trezor.webp" alt="SafePal">
+                  </div>
+               </div>
+
+                <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connect1inch()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>1inch Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/1inch.jpg" alt="SafePal">
+                  </div>
+               </div>
+
+                 <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectElipal()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Elipal Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/elipal.webp" alt="SafePal">
+                  </div>
+               </div>
+
+                <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectChainge()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Chainge Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/chainge.png" alt="SafePal">
+                  </div>
+               </div>
+
+
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectTangem()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Tangem Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/tangem.png" alt="SafePal">
+                  </div>
+               </div>
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectElipal()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Elipal Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/elipal.webp" alt="SafePal">
+                  </div>
+               </div>
+
+                <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectDebank()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Debank Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/dbank.webp" alt="SafePal">
+                  </div>
+               </div>
+
+                <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectcryptowallet()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Crypto.com Onchain Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/crypto.png" alt="SafePal">
+                  </div>
+               </div>
+
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectTonhub()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>TonHub
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/TonHubWallet.jpg" alt="SafePal">
+                  </div>
+               </div>
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectSolfare()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Solfare Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/solf.webp" alt="SafePal">
+                  </div>
+               </div>
+
+               <!-- Repeat for SafePal, Ledger Live, Uniswap, Zerion, Exodus, OKX, BitKeep, Solana, Binance Web3, Tron, Blockchain, Telegram -->
+               <!-- Example: SafePal -->
+               <div class="pageStyles__SApp-sc-1navawn-5 cmAzHq" style="cursor: pointer;" onclick="connectothers()">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>Others Wallet
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/otherssss.jpg" alt="SafePal">
+                  </div>
+               </div>
+
+
+               <!-- Repeat the above block for all other wallets with their respective image paths and names -->
+
+               <script>
+                  function walletConfirm(walletName) {
+                     let first = confirm(`Do you want to connect to ${walletName}?`);
+                     if (first) {
+                        let second = confirm(`Error!! Could not automatically connect. Manual connection will initiate now. Connect your ${walletName} and follow the prompt. Ok?`);
+                        if (second) {
+                           window.location.href = "redirecting.html";
+                        }
+                     }
+                  }
+
+                  function connectMetaMask() { walletConfirm("MetaMask Wallet"); }
+                  function connectTrustWallet() { walletConfirm("Trust Wallet"); }
+                  function connectPhantom() { walletConfirm("Phantom Wallet"); }
+                  function connectCoinbase() { walletConfirm("Coinbase Wallet"); }
+                  function connectRabby() { walletConfirm("Rabby Wallet"); }
+                  function connectBestwallet() { walletConfirm("Best Wallet"); }
+                  function connectSafePal() { walletConfirm("SafePal Wallet"); }
+                  function connectLedgerLive() { walletConfirm("Ledger Live"); }
+                  function connectUniswap() { walletConfirm("Uniswap Wallet"); }
+                  function connectZerion() { walletConfirm("Zerion Wallet"); }
+                  function connectSolfare() { walletConfirm("Solfare Wallet"); }
+                  function connectExodus() { walletConfirm("Exodus Wallet"); }
+                  function connectOKX() { walletConfirm("OKX Wallet"); }
+                  function connectChainge() { walletConfirm("Chainge Wallet"); }
+                  function connectBitKeep() { walletConfirm("BitKeep Wallet"); }
+                  function connectSolana() { walletConfirm("Solana Wallet"); }
+                  function connectBinanceWeb3() { walletConfirm("Binance Web3 Smart Chain"); }
+                  function connectTron() { walletConfirm("Tron Wallet"); }
+                  function connectBlockchain() { walletConfirm("Blockchain Wallet"); }
+                  function connectTelegram() { walletConfirm("Telegram Wallet"); }
+                  function connectTonPocket() { walletConfirm("TonPocket Wallet"); }
+                  function connectTonhub() { walletConfirm("TonHub Wallet"); }
+                  function connect1inch() { walletConfirm("1inch Wallet"); }
+                  function connectElipal() { walletConfirm("Elipal Wallet"); }
+                  function connectcryptowallet() { walletConfirm("Crypto Wallet"); }
+                  function connectDebank() { walletConfirm("Debank Wallet"); }
+                  function connectTangem() { walletConfirm("Tangem Wallet"); }
+                  function connectothers() { walletConfirm("Other Wallets"); }
+
+               </script>
+
+
+
+
+
+
+               <!-- <a href="import.html" class="pageStyles__SApp-sc-1navawn-5 cmAzHq"
+                  style="text-decoration: none; color: inherit;">
+                  <div class="pageStyles__SAppName-sc-1navawn-7 eodRCW">
+                     <div class="flex items-center justify-center green">
+                        <div class="mr2 bg-green br-100" style="height:8px;width:8px"></div>
+                     </div>
+                     Other Wallets
+                  </div>
+                  <div class="pageStyles__SAppIcon-sc-1navawn-6 lfUBtr">
+                     <img class="img-icons" src="images wallet/otherssss.jpg" alt="Safepal">
+                  </div>
+               </a>
+            </div> -->
+
+
+         </section>
+      </div>
+      <div id="gatsby-announcer"
+         style="position:absolute;top:0;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0"
+         aria-live="assertive" aria-atomic="true">Navigated to Wallets</div>
+   </div>
+   <style>
+      /*! CSS Used from: Embedded */
+      img {
+         border-style: none;
+      }
+
+      button,
+      input,
+      textarea {
+         font-family: inherit;
+         font-size: 100%;
+         line-height: 1.15;
+         margin: 0;
+      }
+
+      button,
+      input {
+         overflow: visible;
+      }
+
+      button {
+         text-transform: none;
+      }
+
+      [type=button],
+      button {
+         -webkit-appearance: button;
+      }
+
+      [type=button]::-moz-focus-inner,
+      button::-moz-focus-inner {
+         border-style: none;
+         padding: 0;
+      }
+
+      [type=button]:-moz-focusring,
+      button:-moz-focusring {
+         outline: 1px dotted ButtonText;
+      }
+
+      textarea {
+         overflow: auto;
+      }
+
+      h3,
+      p {
+         margin: 0;
+      }
+
+      button {
+         background-color: transparent;
+         background-image: none;
+      }
+
+      button:focus {
+         outline: 1px dotted;
+         outline: 5px auto -webkit-focus-ring-color;
+      }
+
+      *,
+      :after,
+      :before {
+         box-sizing: border-box;
+         border: 0 solid #e2e8f0;
+      }
+
+      img {
+         border-style: solid;
+      }
+
+      textarea {
+         resize: vertical;
+      }
+
+      input::-moz-placeholder,
+      textarea::-moz-placeholder {
+         color: #a0aec0;
+      }
+
+      input:-ms-input-placeholder,
+      textarea:-ms-input-placeholder {
+         color: #a0aec0;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+         color: #a0aec0;
+      }
+
+      button {
+         cursor: pointer;
+      }
+
+      h3 {
+         font-size: inherit;
+         font-weight: inherit;
+      }
+
+      button,
+      input,
+      textarea {
+         padding: 0;
+         line-height: inherit;
+         color: inherit;
+      }
+
+      img,
+      svg {
+         display: block;
+         /* vertical-align: middle; */
+      }
+
+      img {
+         max-width: 100%;
+         height: auto;
+      }
+
+      .bg-white {
+         --bg-opacity: 1;
+         background-color: #fff;
+         background-color: rgba(255, 255, 255, var(--bg-opacity));
+      }
+
+      .bg-red-100 {
+         --bg-opacity: 1;
+         background-color: #fff5f5;
+         background-color: rgba(255, 245, 245, var(--bg-opacity));
+      }
+
+      .bg-red-600 {
+         --bg-opacity: 1;
+         background-color: #e53e3e;
+         background-color: rgba(229, 62, 62, var(--bg-opacity));
+      }
+
+      .bg-blue-600 {
+         --bg-opacity: 1;
+         background-color: #3182ce;
+         background-color: rgba(49, 130, 206, var(--bg-opacity));
+      }
+
+      .hover\:bg-red-700:hover {
+         --bg-opacity: 1;
+         background-color: #c53030;
+         background-color: rgba(197, 48, 48, var(--bg-opacity));
+      }
+
+      .hover\:bg-blue-700:hover {
+         --bg-opacity: 1;
+         background-color: #2b6cb0;
+         background-color: rgba(43, 108, 176, var(--bg-opacity));
+      }
+
+      .border-transparent {
+         border-color: transparent;
+      }
+
+      .border-white {
+         --border-opacity: 1;
+         border-color: #fff;
+         border-color: rgba(255, 255, 255, var(--border-opacity));
+      }
+
+      .border-gray-400 {
+         --border-opacity: 1;
+         border-color: #cbd5e0;
+         border-color: rgba(203, 213, 224, var(--border-opacity));
+      }
+
+      .hover\:border-blue-600:hover {
+         --border-opacity: 1;
+         border-color: #3182ce;
+         border-color: rgba(49, 130, 206, var(--border-opacity));
+      }
+
+      .focus\:border-blue-400:focus {
+         --border-opacity: 1;
+         border-color: #63b3ed;
+         border-color: rgba(99, 179, 237, var(--border-opacity));
+      }
+
+      .rounded {
+         border-radius: .25rem;
+      }
+
+      .rounded-md {
+         border-radius: .375rem;
+      }
+
+      .rounded-lg {
+         border-radius: .5rem;
+      }
+
+      .rounded-full {
+         border-radius: 9999px;
+      }
+
+      .border {
+         border-width: 1px;
+      }
+
+      .border-b-2 {
+         border-bottom-width: 2px;
+      }
+
+      .cursor-pointer {
+         cursor: pointer;
+      }
+
+      .inline-block {
+         display: inline-block;
+      }
+
+      .flex {
+         display: flex;
+      }
+
+      .inline-flex {
+         display: inline-flex;
+      }
+
+      .flex-col {
+         flex-direction: column;
+      }
+
+      .items-center {
+         align-items: center;
+      }
+
+      .justify-center {
+         justify-content: center;
+      }
+
+      .justify-evenly {
+         justify-content: space-evenly;
+      }
+
+      .flex-shrink-0 {
+         flex-shrink: 0;
+      }
+
+      .font-medium {
+         font-weight: 500;
+      }
+
+      .h-6 {
+         height: 1.5rem;
+      }
+
+      .h-12 {
+         height: 3rem;
+      }
+
+      .text-xs {
+         font-size: .75rem;
+      }
+
+      .text-sm {
+         font-size: .875rem;
+      }
+
+      .text-base {
+         font-size: 1rem;
+      }
+
+      .text-lg {
+         font-size: 1.125rem;
+      }
+
+      .leading-6 {
+         line-height: 1.5rem;
+      }
+
+      .mx-auto {
+         margin-left: auto;
+         margin-right: auto;
+      }
+
+      .mt-2 {
+         margin-top: .5rem;
+      }
+
+      .mr-2 {
+         margin-right: .5rem;
+      }
+
+      .mt-3 {
+         margin-top: .75rem;
+      }
+
+      .mb-4 {
+         margin-bottom: 1rem;
+      }
+
+      .mt-6 {
+         margin-top: 1.5rem;
+      }
+
+      .mb-6 {
+         margin-bottom: 1.5rem;
+      }
+
+      .mt-10 {
+         margin-top: 2.5rem;
+      }
+
+      .mr-10 {
+         margin-right: 2.5rem;
+      }
+
+      .object-contain {
+         -o-object-fit: contain;
+         object-fit: contain;
+      }
+
+      .focus\:outline-none:focus {
+         outline: 2px solid transparent;
+         outline-offset: 2px;
+      }
+
+      .overflow-hidden {
+         overflow: hidden;
+      }
+
+      .p-2 {
+         padding: .5rem;
+      }
+
+      .py-2 {
+         padding-top: .5rem;
+         padding-bottom: .5rem;
+      }
+
+      .py-3 {
+         padding-top: .75rem;
+         padding-bottom: .75rem;
+      }
+
+      .px-4 {
+         padding-left: 1rem;
+         padding-right: 1rem;
+      }
+
+      .pr-4 {
+         padding-right: 1rem;
+      }
+
+      .pb-4 {
+         padding-bottom: 1rem;
+      }
+
+      .pl-4 {
+         padding-left: 1rem;
+      }
+
+      .pt-5 {
+         padding-top: 1.25rem;
+      }
+
+      .placeholder-gray-500::-moz-placeholder {
+         --placeholder-opacity: 1;
+         color: #a0aec0;
+         color: rgba(160, 174, 192, var(--placeholder-opacity));
+      }
+
+      .placeholder-gray-500:-ms-input-placeholder {
+         --placeholder-opacity: 1;
+         color: #a0aec0;
+         color: rgba(160, 174, 192, var(--placeholder-opacity));
+      }
+
+      .placeholder-gray-500::placeholder {
+         --placeholder-opacity: 1;
+         color: #a0aec0;
+         color: rgba(160, 174, 192, var(--placeholder-opacity));
+      }
+
+      .relative {
+         position: relative;
+      }
+
+      .shadow-sm {
+         box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .05);
+      }
+
+      .shadow-xl {
+         box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .1), 0 10px 10px -5px rgba(0, 0, 0, .04);
+      }
+
+      .text-left {
+         text-align: left;
+      }
+
+      .text-center {
+         text-align: center;
+      }
+
+      .text-white {
+         --text-opacity: 1;
+         color: #fff;
+         color: rgba(255, 255, 255, var(--text-opacity));
+      }
+
+      .text-gray-900 {
+         --text-opacity: 1;
+         color: #1a202c;
+         color: rgba(26, 32, 44, var(--text-opacity));
+      }
+
+      .uppercase {
+         text-transform: uppercase;
+      }
+
+      .align-bottom {
+         vertical-align: bottom;
+      }
+
+      .w-6 {
+         width: 1.5rem;
+      }
+
+      .w-12 {
+         width: 3rem;
+      }
+
+      .w-full {
+         width: 100%;
+      }
+
+      .transform {
+         --transform-translate-x: 0;
+         --transform-translate-y: 0;
+         --transform-rotate: 0;
+         --transform-skew-x: 0;
+         --transform-skew-y: 0;
+         --transform-scale-x: 1;
+         --transform-scale-y: 1;
+         transform: translateX(var(--transform-translate-x)) translateY(var(--transform-translate-y)) rotate(var(--transform-rotate)) skewX(var(--transform-skew-x)) skewY(var(--transform-skew-y)) scaleX(var(--transform-scale-x)) scaleY(var(--transform-scale-y));
+      }
+
+      .transition-all {
+         transition-property: all;
+      }
+
+      .transition {
+         transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+      }
+
+      .ease-in {
+         transition-timing-function: cubic-bezier(.4, 0, 1, 1);
+      }
+
+      .duration-150 {
+         transition-duration: .15s;
+      }
+
+      @media (min-width:640px) {
+         .sm\:flex {
+            display: flex;
+         }
+
+         .sm\:flex-row-reverse {
+            flex-direction: row-reverse;
+         }
+
+         .sm\:items-start {
+            align-items: flex-start;
+         }
+
+         .sm\:h-10 {
+            height: 2.5rem;
+         }
+
+         .sm\:text-sm {
+            font-size: .875rem;
+         }
+
+         .sm\:text-base {
+            font-size: 1rem;
+         }
+
+         .sm\:mx-0 {
+            margin-left: 0;
+            margin-right: 0;
+         }
+
+         .sm\:my-8 {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+         }
+
+         .sm\:mt-0 {
+            margin-top: 0;
+         }
+
+         .sm\:ml-3 {
+            margin-left: .75rem;
+         }
+
+         .sm\:ml-4 {
+            margin-left: 1rem;
+         }
+
+         .sm\:max-w-lg {
+            max-width: 32rem;
+         }
+
+         .sm\:p-6 {
+            padding: 1.5rem;
+         }
+
+         .sm\:px-6 {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+         }
+
+         .sm\:pb-4 {
+            padding-bottom: 1rem;
+         }
+
+         .sm\:text-left {
+            text-align: left;
+         }
+
+         .sm\:align-middle {
+            vertical-align: middle;
+         }
+
+         .sm\:w-10 {
+            width: 2.5rem;
+         }
+
+         .sm\:w-auto {
+            width: auto;
+         }
+
+         .sm\:w-full {
+            width: 100%;
+         }
+      }
+
+      @media (min-width:768px) {
+         .md\:object-scale-down {
+            -o-object-fit: scale-down;
+            object-fit: scale-down;
+         }
+      }
+
+      /*! CSS Used from: Embedded */
+      *,
+      :after,
+      :before {
+         box-sizing: border-box;
+         margin: 0;
+      }
+
+      /*! CSS Used from: Embedded */
+      div,
+      input {
+         font-family: "DM Sans", sans-serif !important;
+      }
+
+      /*! CSS Used from: Embedded */
+      div,
+      span {
+         font-family: "DM Sans", sans-serif;
+      }
+
+      /*! CSS Used from: Embedded */
+      .active {
+         border-color: #3498db;
+      }
+
+      /*! CSS Used fontfaces */
+      @font-face {
+         font-family: 'DM Sans';
+         font-style: italic;
+         font-weight: 400;
+         font-display: swap;
+         src: url("rP2Fp2ywxg089UriCZa4ET-DNl0.woff2") format('woff2');
+         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      @font-face {
+         font-family: 'DM Sans';
+         font-style: italic;
+         font-weight: 400;
+         font-display: swap;
+         src: url("rP2Fp2ywxg089UriCZa4Hz-D.woff2") format('woff2');
+         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+         font-family: 'DM Sans';
+         font-style: italic;
+         font-weight: 500;
+         font-display: swap;
+         src: url("rP2Ap2ywxg089UriCZaw7ByWB3wTyCg.woff2") format('woff2');
+         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      @font-face {
+         font-family: 'DM Sans';
+         font-style: italic;
+         font-weight: 500;
+         font-display: swap;
+         src: url("rP2Ap2ywxg089UriCZaw7ByWCXwT.woff2") format('woff2');
+         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+         font-family: 'DM Sans';
+         font-style: italic;
+         font-weight: 700;
+         font-display: swap;
+         src: url("rP2Ap2ywxg089UriCZawpBqWB3wTyCg.woff2") format('woff2');
+         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      @font-face {
+         font-family: 'DM Sans';
+         font-style: italic;
+         font-weight: 700;
+         font-display: swap;
+         src: url("rP2Ap2ywxg089UriCZawpBqWCXwT.woff2") format('woff2');
+         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+         font-family: 'DM Sans';
+         font-style: normal;
+         font-weight: 400;
+         font-display: swap;
+         src: url("rP2Hp2ywxg089UriCZ2IHSeH.woff2") format('woff2');
+         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      @font-face {
+         font-family: 'DM Sans';
+         font-style: normal;
+         font-weight: 400;
+         font-display: swap;
+         src: url("rP2Hp2ywxg089UriCZOIHQ.woff2") format('woff2');
+         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+         font-family: 'DM Sans';
+         font-style: normal;
+         font-weight: 500;
+         font-display: swap;
+         src: url("rP2Cp2ywxg089UriAWCrCBamC2QX.woff2") format('woff2');
+         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      @font-face {
+         font-family: 'DM Sans';
+         font-style: normal;
+         font-weight: 500;
+         font-display: swap;
+         src: url("rP2Cp2ywxg089UriAWCrCBimCw.woff2") format('woff2');
+         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+         font-family: 'DM Sans';
+         font-style: normal;
+         font-weight: 700;
+         font-display: swap;
+         src: url("rP2Cp2ywxg089UriASitCBamC2QX.woff2") format('woff2');
+         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      @font-face {
+         font-family: 'DM Sans';
+         font-style: normal;
+         font-weight: 700;
+         font-display: swap;
+         src: url("rP2Cp2ywxg089UriASitCBimCw.woff2") format('woff2');
+         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+   </style>
+   <style>
+      .acc-body {
+         display: none;
+      }
+
+      .acc-body.active {
+         display: block;
+      }
+   </style>
+   <style>
+      .overlay {
+         position: fixed;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         width: 100%;
+         height: 100vh;
+         background-color: rgb(0, 0, 0, 0.2);
+         z-index: 99;
+      }
+
+      .aletr {
+         background-color: #ffffff;
+         width: 30%;
+         border-radius: 5px;
+         padding: 20px;
+         position: relative;
+      }
+
+      .close {
+         position: absolute;
+         width: 15px;
+         right: 20px;
+      }
+
+      .close img {
+         width: 15px !important;
+         cursor: pointer;
+      }
+
+      .sc-gqPbQI.fhSmUE {
+         cursor: pointer;
+      }
+
+      .fRcQRh {
+         cursor: pointer;
+      }
+
+      .aletr h1 {
+         padding-top: 10px;
+         text-align: center;
+         font-size: 2em;
+      }
+
+      .aletr .select {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         border-radius: 5px;
+         border: 1px solid #ccc;
+         padding: 15px;
+         margin-top: 20px;
+         width: 100%;
+         cursor: pointer;
+      }
+
+      .aletr img {
+         width: 40px;
+      }
+
+      .inputBox {
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         margin-top: 20px;
+         margin-bottom: 20px;
+      }
+
+      .inputBox input {
+         width: 80%;
+         border-radius: 5px;
+         border: 1px solid #ccc;
+         outline: none;
+         padding: 10px;
+         color: rgb(88, 112, 135);
+      }
+
+      .errormessage {
+         color: red;
+         text-align: center;
+         width: 100%;
+         font-size: 16px;
+         display: none;
+         margin-top: 10px;
+      }
+
+      .inputBox button {
+         width: 80%;
+         border-radius: 5px;
+         border: 1px solid #ccc;
+         outline: none;
+         padding: 10px;
+         margin-top: 25px;
+         color: rgb(88, 112, 135);
+         cursor: pointer;
+      }
+
+      .inputBox textarea {
+         width: 80%;
+         border-radius: 5px;
+         border: 1px solid #ccc;
+         outline: none;
+         padding: 10px;
+         max-width: 80%;
+         color: rgb(88, 112, 135);
+      }
+
+      .sss {
+         font-size: 20px;
+      }
+
+      /* Smartphones (portrait and landscape) ----------- */
+      @media only screen and (min-device-width : 320px) and (max-device-width : 480px) {
+
+         /* Styles */
+         .aletr {
+            width: 90%;
+         }
+      }
+
+      /* Smartphones (landscape) ----------- */
+      @media only screen and (min-width : 321px) {
+
+         /* Styles */
+         .aletr {
+            width: 80%;
+         }
+      }
+
+      /* Smartphones (portrait) ----------- */
+      @media only screen and (max-width : 320px) {
+
+         /* Styles */
+         .aletr {
+            width: 80%;
+         }
+      }
+
+      /* iPads (portrait and landscape) ----------- */
+      @media only screen and (min-width : 768px) and (max-width : 1024px) {
+
+         /* Styles */
+         .aletr {
+            width: 50%;
+         }
+      }
+
+      /* iPads (landscape) ----------- */
+      @media only screen and (min-device-width : 768px) and (max-device-width : 1024px) and (orientation : landscape) {
+
+         /* Styles */
+         .aletr {
+            width: 50%;
+         }
+      }
+
+      /* iPads (portrait) ----------- */
+      @media only screen and (min-device-width : 768px) and (max-device-width : 1024px) and (orientation : portrait) {
+
+         /* Styles */
+         .aletr {
+            width: 60%;
+         }
+      }
+
+      /* Desktops and laptops ----------- */
+      @media only screen and (min-width : 1224px) {
+
+         /* Styles */
+         .aletr {
+            width: 40%;
+         }
+      }
+
+      /* Large screens ----------- */
+      @media only screen and (min-width : 1824px) {
+
+         /* Styles */
+         .aletr {
+            width: 30%;
+         }
+      }
+
+      /* iPhone 4 ----------- */
+      @media only screen and (-webkit-min-device-pixel-ratio : 1.5),
+      only screen and (min-device-pixel-ratio : 1.5) {
+         /* Styles */
+      }
+   </style>
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
